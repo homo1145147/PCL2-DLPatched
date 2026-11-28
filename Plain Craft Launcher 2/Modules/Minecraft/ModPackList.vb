@@ -102,10 +102,75 @@ Public Module ModPackList
             Throw New Exception("整合包清单地址需要以 http:// 或 https:// 开头")
         End If
         Logger.Info($"正在获取公会整合包清单：{Url}")
-        Dim Json As JToken = NetRequestByClient(Url, RequireJson:=True).DeserializeJson()
+        '不要求服务端返回 application/json：部分 CDN 会返回 application/octet-stream 或 text/plain，
+        '而清单本身是可解析的 JSON，没必要因此判定失败。
+        Dim Raw As String = NetRequestByClient(Url)
+        Dim Json As JToken
+        Try
+            Json = StripJsonComments(Raw).DeserializeJson()
+        Catch ex As Exception
+            Throw New Exception("清单不是合法的 JSON，请检查是否漏了逗号、引号或括号", ex)
+        End Try
         Dim Result = ParsePackList(Json)
+        If Result.Count = 0 Then
+            '能解析但没有有效条目，通常是把字段名写错或漏了大小写
+            Throw New Exception("清单已获取，但没有任何有效条目（请检查每项是否都有 name 与 url）")
+        End If
         Logger.Info($"公会整合包清单解析完成，共 {Result.Count} 个")
         Return Result
+    End Function
+
+    ''' <summary>
+    ''' 去掉 JSON 中的 // 行注释与 /* */ 块注释。
+    ''' 标准 JSON 不支持注释，但手写清单时注释很有用，所以在这里宽松处理。
+    ''' 字符串内部的 // 与 /*（例如 https://）会被正确保留。
+    ''' </summary>
+    Public Function StripJsonComments(Text As String) As String
+        If String.IsNullOrEmpty(Text) Then Return Text
+        Dim Builder As New Text.StringBuilder(Text.Length)
+        Dim InString As Boolean = False
+        Dim Escaped As Boolean = False
+        Dim Index As Integer = 0
+        While Index < Text.Length
+            Dim C As Char = Text(Index)
+            If InString Then
+                Builder.Append(C)
+                If Escaped Then
+                    Escaped = False
+                ElseIf C = "\"c Then
+                    Escaped = True
+                ElseIf C = """"c Then
+                    InString = False
+                End If
+                Index += 1
+                Continue While
+            End If
+            If C = """"c Then
+                InString = True
+                Builder.Append(C)
+                Index += 1
+                Continue While
+            End If
+            '块注释
+            If C = "/"c AndAlso Index + 1 < Text.Length AndAlso Text(Index + 1) = "*"c Then
+                Dim EndPos As Integer = Text.IndexOf("*/", Index + 2, StringComparison.Ordinal)
+                If EndPos < 0 Then Exit While
+                Index = EndPos + 2
+                Continue While
+            End If
+            '行注释
+            If C = "/"c AndAlso Index + 1 < Text.Length AndAlso Text(Index + 1) = "/"c Then
+                Dim EndPos As Integer = Text.IndexOf(vbLf, Index)
+                If EndPos < 0 Then Exit While
+                Index = EndPos
+                Continue While
+            End If
+            Builder.Append(C)
+            Index += 1
+        End While
+        '去掉注释后可能留下尾随逗号（如 [1, //注释\n ]），一并处理
+        Return System.Text.RegularExpressions.Regex.Replace(
+            Builder.ToString(), ",(\s*[\]}])", "$1")
     End Function
 
     ''' <summary>
