@@ -110,8 +110,9 @@ Partial Public Class PageDownloadGuildPack
         e.Handled = True
     End Sub
 
-    Private Sub BtnInstall_Click(sender As Object, e As MouseButtonEventArgs)
-        Dim Pack = CType(CType(sender, MyButton).Tag, ModPackList.PackEntry)
+    '右侧按钮是 MyIconButton（见 RenderList），不要写成 MyButton
+    Private Sub BtnInstall_Click(sender As Object, e As EventArgs)
+        Dim Pack = CType(CType(sender, MyIconButton).Tag, ModPackList.PackEntry)
         StartInstall(Pack)
     End Sub
 
