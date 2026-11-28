@@ -45,8 +45,10 @@ Partial Public Class PageDownloadGuildPack
                     RenderList()
                     If Result.Count = 0 Then
                         SetState("清单已获取，但不包含任何有效条目。", IsError:=True)
+                        Hint("拉取成功，但清单里没有任何整合包！", HintType.Red)
                     Else
                         SetState($"共 {Result.Count} 个整合包。")
+                        Hint($"拉取成功！共 {Result.Count} 个整合包。", HintType.Green)
                     End If
                 End Sub)
             Catch ex As Exception
@@ -56,6 +58,7 @@ Partial Public Class PageDownloadGuildPack
                 Logger.Warn(ex, $"加载公会整合包清单失败（{Url}）")
                 RunInUi(
                 Sub()
+                    Hint("拉取失败！请检查你的网络，或检查资源服务器状态！", HintType.Red)
                     If Packs.Count > 0 Then
                         SetState($"加载失败（{ex.Message}）" & vbCrLf &
                                  $"以下是上次成功获取的 {Packs.Count} 个整合包，可稍后点「刷新」重试。", IsError:=True)
