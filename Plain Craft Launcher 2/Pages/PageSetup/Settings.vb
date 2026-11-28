@@ -120,6 +120,7 @@ Public Class Settings
         New Setting("ToolDownloadSource", 1, Source:=Sources.Registry),
         New Setting("ToolDownloadVersion", 1, Source:=Sources.Registry),
         New Setting("ToolDownloadSourceConfig", "", Source:=Sources.Registry, Encrypted:=True), '本分支：自定义下载源配置（JSON 数组），空则用内置默认顺序
+        New Setting("ToolPackListUrl", "", Source:=Sources.Registry), '本分支：公会整合包清单地址，空则用 ModPackList.PackListDefaultUrl
         New Setting("ToolDownloadTranslate", 0, Source:=Sources.Registry),
         New Setting("ToolDownloadTranslateV2", 1, Source:=Sources.Registry),
         New Setting("ToolDownloadCert", False, Source:=Sources.Registry, OnChanged:=AddressOf ModNet.ShouldValidateSslCertificateOnLogin),

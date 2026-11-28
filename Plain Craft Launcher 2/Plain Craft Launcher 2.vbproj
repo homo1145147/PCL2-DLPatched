@@ -286,6 +286,9 @@
     <Compile Include="Pages\PageDownload\PageDownloadSource.xaml.vb">
       <DependentUpon>PageDownloadSource.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\PageDownload\PageDownloadGuildPack.xaml.vb">
+      <DependentUpon>PageDownloadGuildPack.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\PageDownload\Resource\PageDownloadCompDetail.xaml.vb">
       <DependentUpon>PageDownloadCompDetail.xaml</DependentUpon>
     </Compile>
@@ -339,6 +342,7 @@
     <Compile Include="Modules\Minecraft\DlSourceRule.vb" />
     <Compile Include="Modules\Minecraft\DlSourceRegistry.vb" />
     <Compile Include="Modules\Minecraft\DlSourceConfig.vb" />
+    <Compile Include="Modules\Minecraft\ModPackList.vb" />
     <Compile Include="Modules\Minecraft\ModLaunch.vb" />
     <Compile Include="Modules\Minecraft\ModMinecraft.vb" />
     <Compile Include="Pages\PageOther\PageOtherTest.xaml.vb">
@@ -539,6 +543,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Pages\PageDownload\PageDownloadSource.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Pages\PageDownload\PageDownloadGuildPack.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

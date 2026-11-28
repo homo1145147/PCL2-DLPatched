@@ -388,6 +388,10 @@ EndHint:
     ''' 本分支：自定义下载源配置页面。
     ''' </summary>
     Public FrmDownloadSource As PageDownloadSource
+    ''' <summary>
+    ''' 本分支：公会整合包列表页面。
+    ''' </summary>
+    Public FrmDownloadGuildPack As PageDownloadGuildPack
 
     '设置页面声明
     Public FrmSetupLeft As PageSetupLeft

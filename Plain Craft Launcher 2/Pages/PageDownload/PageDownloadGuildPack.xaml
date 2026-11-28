@@ -1,0 +1,46 @@
+<local:MyPageRight x:Class="PageDownloadGuildPack"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:PCL"
+    mc:Ignorable="d"
+    PanScroll="PanBack">
+    <local:MyScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="PanBack">
+        <StackPanel x:Name="PanMain" Margin="25,10,25,25">
+
+            <local:MyHint x:Name="HintPackList" Margin="0,15,0,0" VerticalAlignment="Top"
+                          Text="从公会 CDN 拉取整合包列表，选中后可直接下载并安装。" />
+
+            <local:MyCard Margin="0,15,0,15" Title="整合包列表">
+                <StackPanel Margin="25,40,25,18">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="PackListLabel" />
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center" Text="清单地址" Margin="0,0,25,0" />
+                        <local:MyTextBox x:Name="TextListUrl" Grid.Column="1" HintText="例如：https://mc-cdn.xuanjian.top/packs/index.json" />
+                        <local:MyButton x:Name="BtnRefresh" Grid.Column="2" Text="刷新" MinWidth="100" Padding="13,0" Margin="12,0,0,0" Click="BtnRefresh_Click" />
+                    </Grid>
+
+                    <TextBlock x:Name="LabListState" TextWrapping="Wrap" FontSize="12" Opacity="0.6"
+                               Margin="0,12,0,0" Text="尚未加载" />
+
+                    <StackPanel x:Name="PanPackList" Margin="0,12,0,0" />
+                </StackPanel>
+            </local:MyCard>
+
+            <local:MyCard Margin="0,0,0,15" Title="说明">
+                <StackPanel Margin="25,40,25,18">
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.75"
+                               Text="清单是一个 JSON 文件，格式为 [ { &quot;name&quot;: …, &quot;version&quot;: …, &quot;url&quot;: …, &quot;summary&quot;: … }, … ]，也可以包在 { &quot;packs&quot;: [ … ] } 里。url 需指向完整的 .mrpack 文件，支持 http 与 https。" />
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Opacity="0.75" Margin="0,8,0,0"
+                               Text="安装过程中若需下载整合包内的资源，会沿用当前的自定义下载源设置。" />
+                </StackPanel>
+            </local:MyCard>
+
+        </StackPanel>
+    </local:MyScrollViewer>
+</local:MyPageRight>

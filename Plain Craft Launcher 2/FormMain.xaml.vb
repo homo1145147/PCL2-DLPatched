@@ -1248,6 +1248,7 @@ Public Class FormMain
         DownloadResourcePack = 5
         DownloadShader = 6
         DownloadSource = 7
+        DownloadGuildPack = 8
         SetupLaunch = 0
         SetupLink = 1
         SetupUI = 2
