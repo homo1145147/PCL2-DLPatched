@@ -81,23 +81,20 @@ Partial Public Class PageDownloadGuildPack
     Private Sub RenderList()
         PanPackList.Children.Clear()
         For Each Pack In Packs
+            '整行即按钮：MyListItem 的 Click 覆盖整行，比旁边那个悬停才出现的
+            '小箭头直观得多（那个箭头默认 Opacity=0，不悬停根本看不到）。
+            '注意 Type 必须是 Clickable 而不能是 None：
+            'MyListItem 在 PreviewMouseLeftButtonDown 里有
+            '  If IsMouseDirectlyOver AndAlso Not Type = CheckType.None Then IsMouseDown = True
+            'Type = None 时 IsMouseDown 恒为 False，Click 永远不会触发。
             Dim Item As New MyListItem With {
                 .Title = Pack.Name & Pack.DisplayVersion,
-                .Info = Pack.InfoText,
-                .Type = MyListItem.CheckType.None,
+                .Info = Pack.InfoText & " · 点击安装",
+                .Type = MyListItem.CheckType.Clickable,
                 .Height = 48,
                 .Margin = New Thickness(0, 0, 0, 8),
                 .Tag = Pack
             }
-            '右侧下载图标按钮
-            Dim BtnInstall As New MyIconButton With {
-                .ToolTip = "下载并安装",
-                .LogoScale = 0.8,
-                .Tag = Pack,
-                .Logo = Logo.IconButtonArrowDown
-            }
-            AddHandler BtnInstall.Click, AddressOf BtnInstall_Click
-            Item.Buttons = New MyIconButton() {BtnInstall}
             AddHandler Item.Click, AddressOf ItemPack_Click
             PanPackList.Children.Add(Item)
         Next
@@ -108,12 +105,6 @@ Partial Public Class PageDownloadGuildPack
         Dim Pack = CType(Item.Tag, ModPackList.PackEntry)
         StartInstall(Pack)
         e.Handled = True
-    End Sub
-
-    '右侧按钮是 MyIconButton（见 RenderList），不要写成 MyButton
-    Private Sub BtnInstall_Click(sender As Object, e As EventArgs)
-        Dim Pack = CType(CType(sender, MyIconButton).Tag, ModPackList.PackEntry)
-        StartInstall(Pack)
     End Sub
 
     ''' <summary>
