@@ -32,7 +32,9 @@ Partial Public Class PageDownloadGuildPack
             Return
         End If
         SetState("正在加载……")
-        PanPackList.Children.Clear()
+        '注意：这里不清空已有列表。CDN 偶发超时，若先清空再失败，
+        '用户就会面对一个空页面 + 一屏报错，看不到原本能用的那些整合包。
+        '只有成功拿到新数据时才替换列表。
         RunInThread(
         Sub()
             Try
@@ -49,8 +51,18 @@ Partial Public Class PageDownloadGuildPack
                 End Sub)
             Catch ex As Exception
                 ex.ThrowIfCanceled()
-                Logger.Error(ex, $"加载公会整合包清单失败（{Url}）")
-                RunInUi(Sub() SetState("加载失败：" & ex.Message, IsError:=True))
+                '这里不弹错误框：拉取失败是 CDN 偶发超时，属于预期内的情况，
+                '在页面内提示并提供重试即可，不该打断用户。
+                Logger.Warn(ex, $"加载公会整合包清单失败（{Url}）")
+                RunInUi(
+                Sub()
+                    If Packs.Count > 0 Then
+                        SetState($"加载失败（{ex.Message}）" & vbCrLf &
+                                 $"以下是上次成功获取的 {Packs.Count} 个整合包，可稍后点「刷新」重试。", IsError:=True)
+                    Else
+                        SetState($"加载失败：{ex.Message}" & vbCrLf & "可稍后点「刷新」重试。", IsError:=True)
+                    End If
+                End Sub)
             End Try
         End Sub)
     End Sub

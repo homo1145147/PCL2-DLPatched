@@ -104,7 +104,14 @@ Public Module ModPackList
         Logger.Info($"正在获取公会整合包清单：{Url}")
         '不要求服务端返回 application/json：部分 CDN 会返回 application/octet-stream 或 text/plain，
         '而清单本身是可解析的 JSON，没必要因此判定失败。
-        Dim Raw As String = NetRequestByClient(Url)
+        '部分 CDN 会偶发超时（同一地址时而秒回、时而卡死），所以这里走带重试的版本。
+        Dim Raw As String
+        Try
+            Raw = NetRequestByClientRetry(Url)
+        Catch ex As Exception
+            ex.ThrowIfCanceled()
+            Throw New Exception($"拉取清单超时或不稳定（{Url}）。CDN 有时无响应，稍后点「刷新」重试即可。", ex)
+        End Try
         Dim Json As JToken
         Try
             Json = StripJsonComments(Raw).DeserializeJson()
