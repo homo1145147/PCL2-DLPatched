@@ -6,7 +6,7 @@ Public Module ModPackList
 
     '公会整合包清单的默认地址
     '清单格式见 MRPACK-CDN.md；此处仅做只读拉取，不涉及任何鉴权。
-    Public Const PackListDefaultUrl As String = "https://mc-cdn.xuanjian.top/packs/index.json"
+    Public Const PackListDefaultUrl As String = "https://mc-cdn.xuanjian.top/mods/packs/index.json"
 
     ''' <summary>
     ''' 清单中的单个整合包条目。
