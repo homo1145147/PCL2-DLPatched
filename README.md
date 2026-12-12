@@ -58,7 +58,7 @@ Public Const RestrictMcDownload As Boolean = False   ' 上游为 True
 
 ### 已恢复的功能
 
-- **原版游戏下载**：与 2.98 及更早版本一致，可正常获取版本列表、安装任意版本
+- **原版游戏下载**：与 2.99.x 及更早版本一致，可正常获取版本列表、安装任意版本
 - **整合包安装**：支持 CurseForge / Modrinth / MMC / HMCL / MCBBS 等格式
 - **库文件与资源文件**：走同一套源列表调度
 
